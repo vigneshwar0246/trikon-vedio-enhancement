@@ -1,0 +1,44 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Credentials
+.env
+.env.local
+
+# AI models
+models/weights/*
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.gguf
+
+# Video storage
+storage/*
+samples/*
+benchmarks/results/*
+benchmarks/comparisons/*
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Preserve directory placeholders
+!.gitkeep

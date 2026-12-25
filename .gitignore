@@ -1,20 +1,24 @@
-﻿# Python
+# Python
 .venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
 
 # Frontend
 node_modules/
 dist/
 .vite/
 
-# Credentials
+# Credentials and local environment overrides
 .env
 .env.local
+.env.*.local
 
-# AI models
+# Model weights and downloaded checkpoints
 models/weights/*
 *.pth
 *.pt
@@ -22,23 +26,18 @@ models/weights/*
 *.safetensors
 *.gguf
 
-# Video storage
+# Uploaded/generated media, processing artifacts, caches, and logs
 storage/*
 samples/*
 benchmarks/results/*
 benchmarks/comparisons/*
-
-# Logs and temporary files
 *.log
 *.tmp
+!storage/.gitkeep
+!storage/**/.gitkeep
 
-# IDE
+# IDE and OS files
 .vscode/
 .idea/
-
-# OS
 Thumbs.db
 .DS_Store
-
-# Preserve directory placeholders
-!.gitkeep

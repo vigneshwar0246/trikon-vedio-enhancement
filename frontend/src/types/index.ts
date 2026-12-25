@@ -79,7 +79,7 @@ export interface AIModel {
   id: string;
   name: string;
   purpose: string;
-  category: 'upscaling' | 'denoising' | 'artifact-removal' | 'prompt-interpretation';
+  category: 'upscaling' | 'denoising' | 'artifact-removal' | 'lighting' | 'interpolation' | 'prompt-interpretation';
   upscaleFactor?: number;
   availability: 'available' | 'installing' | 'unavailable' | 'not-installed';
   gpuCompatible: boolean;
@@ -99,7 +99,7 @@ export const AVAILABLE_MODELS: AIModel[] = [
     availability: 'available',
     gpuCompatible: true,
     installed: false,
-    sourceCodeLicense: 'Apache 2.0',
+    sourceCodeLicense: 'BSD-3-Clause',
     documentation: 'https://github.com/xinntao/Real-ESRGAN',
     repository: 'https://github.com/xinntao/Real-ESRGAN',
   },
@@ -112,42 +112,52 @@ export const AVAILABLE_MODELS: AIModel[] = [
     availability: 'available',
     gpuCompatible: true,
     installed: false,
-    sourceCodeLicense: 'Apache 2.0',
+    sourceCodeLicense: 'BSD-3-Clause',
     documentation: 'https://github.com/xinntao/Real-ESRGAN',
   },
   {
-    id: 'realesrnet-x4plus',
-    name: 'RealESRNet x4plus',
-    purpose: '4x upscaling with improved artifact reduction',
-    category: 'upscaling',
-    upscaleFactor: 4,
+    id: 'scunet',
+    name: 'SCUNet',
+    purpose: 'Noise removal and denoising',
+    category: 'denoising',
     availability: 'available',
     gpuCompatible: true,
     installed: false,
-    sourceCodeLicense: 'Apache 2.0',
-    documentation: 'https://github.com/xinntao/Real-ESRGAN',
+    sourceCodeLicense: 'MIT',
+    documentation: 'https://github.com/cszn/SCUNet',
   },
   {
     id: 'swinir',
     name: 'SwinIR',
-    purpose: 'Efficient image restoration and enhancement',
+    purpose: 'Compression artifact reduction',
     category: 'artifact-removal',
     availability: 'available',
     gpuCompatible: true,
     installed: false,
-    sourceCodeLicense: 'Apache 2.0',
+    sourceCodeLicense: 'MIT',
     documentation: 'https://github.com/JingyunLiang/SwinIR',
   },
   {
-    id: 'qwen-2b',
-    name: 'Qwen 2B (via Ollama)',
-    purpose: 'Prompt interpretation and analysis',
-    category: 'prompt-interpretation',
+    id: 'zero-dce-plus-plus',
+    name: 'Zero-DCE++',
+    purpose: 'Low-light enhancement',
+    category: 'lighting',
     availability: 'available',
     gpuCompatible: true,
     installed: false,
-    sourceCodeLicense: 'Apache 2.0',
-    documentation: 'https://ollama.ai/library/qwen',
+    sourceCodeLicense: 'MIT',
+    documentation: 'https://github.com/Li-Chongyi/Zero-DCE_extension',
+  },
+  {
+    id: 'rife',
+    name: 'RIFE',
+    purpose: 'Optional frame interpolation',
+    category: 'interpolation',
+    availability: 'available',
+    gpuCompatible: true,
+    installed: false,
+    sourceCodeLicense: 'MIT',
+    documentation: 'https://github.com/hzwer/ECCV2022-RIFE',
   },
 ];
 
